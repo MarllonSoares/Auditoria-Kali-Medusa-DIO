@@ -31,17 +31,26 @@ ACCOUNT FOUND: [ftp] Host: 192.168.56.101 User: msfadmin Password: msfadmin [SUC
 
 ## Análise SMB
 
-**Comando(s):** [PREENCHER]  
-**Compartilhamentos observados:** [PREENCHER]  
-**Acesso anônimo:** [PREENCHER: permitido, negado ou não verificado]  
-**Evidência:** adicionar captura em `Evidencias/`.
+**Comando(s):** Não realizado ou resultado não registrado nesta documentação.
+
+**Compartilhamentos observados:** Não verificados.
+
+**Acesso anônimo:** Não verificado.
+
+**Resultado:** Não foi possível consolidar resultados suficientes para afirmar a existência de compartilhamentos acessíveis ou permissões inadequadas.
 
 ## Análise DVWA
 
-**Página acessada:** [PREENCHER]  
-**Método HTTP e parâmetros observados:** [PREENCHER, se capturados]  
-**Resultado:** [PREENCHER]  
-**Evidência:** adicionar captura em `Evidencias/`.
+**Página acessada:** Módulo Brute Force do DVWA (acesso exploratório).
+
+**Método HTTP e parâmetros observados:** Não registrados.
+
+**Resultado:** A análise foi iniciada, mas não houve coleta suficiente para documentar um teste de autenticação concluído.
 
 ## Limitações
-Registre aqui etapas não concluídas, resultados que não foram preservados ou limitações do ambiente.
+
+- O laboratório foi executado em ambiente virtualizado e isolado.
+- O teste de autenticação FTP foi concluído com sucesso, identificando uma combinação válida de usuário e senha no Metasploitable 2.
+- As análises SMB e DVWA não tiveram resultados suficientemente documentados para conclusões técnicas.
+- Os resultados estão limitados às ferramentas, configurações e evidências coletadas durante a atividade.
+- A identificação de serviços e versões pelo Nmap não comprova, isoladamente, a existência de vulnerabilidades exploráveis.
