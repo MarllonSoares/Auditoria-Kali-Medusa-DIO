@@ -1,16 +1,18 @@
 # Auditoria de Autenticação — Kali Linux e Medusa
 
-Projeto educacional desenvolvido para o desafio da DIO. O objetivo é documentar a preparação de um laboratório virtual e a avaliação controlada de serviços de autenticação.
+Projeto educacional desenvolvido para o desafio da DIO. O objetivo foi preparar um laboratório virtual isolado e realizar atividades controladas de reconhecimento de serviços e auditoria de autenticação.
 
-> **Escopo:** os testes devem ser realizados somente nas máquinas virtuais próprias, em rede isolada e autorizada. Não execute os comandos contra sistemas de terceiros.
+> **Escopo:** todos os testes foram realizados em máquinas virtuais próprias, em ambiente de laboratório isolado e autorizado.
 
 ## Objetivos
+
 - Preparar um laboratório isolado com VirtualBox.
-- Identificar serviços expostos usando Nmap.
+- Identificar serviços expostos utilizando Nmap.
 - Compreender auditorias controladas de autenticação com Medusa.
 - Registrar evidências, resultados e recomendações de segurança.
 
 ## Ambiente
+
 | Componente | Função |
 |---|---|
 | VirtualBox | Plataforma de virtualização |
@@ -18,39 +20,63 @@ Projeto educacional desenvolvido para o desafio da DIO. O objetivo é documentar
 | Metasploitable 2 | Alvo intencionalmente vulnerável para treinamento |
 | Nmap | Reconhecimento de portas e serviços |
 | Medusa | Auditoria de autenticação |
-| SMB / FTP / DVWA | Serviços e aplicação estudados |
+| FTP / SMB / DVWA | Serviços e aplicação estudados |
 
 ## Topologia
-- Kali Linux: `192.168.56.102` (interface Host-Only, conforme configuração do laboratório)
-- Metasploitable 2: `192.168.56.101` (rede Host-Only)
-- A rede Host-Only mantém o alvo de treinamento isolado da rede externa.
 
-## Etapas
+- Kali Linux: `192.168.56.102` (interface Host-Only).
+- Metasploitable 2: `192.168.56.101` (rede Host-Only).
+- A rede Host-Only foi utilizada para manter o laboratório isolado da rede externa.
+
+## Etapas realizadas
+
 - [x] Criar as máquinas virtuais.
 - [x] Configurar a rede isolada e testar conectividade.
-- [x] Executar reconhecimento inicial com `nmap -sV 192.168.56.101`.
-- [x] Preparar uma wordlist pequena para o laboratório.
+- [x] Executar reconhecimento inicial com Nmap.
+- [x] Preparar uma wordlist local para o laboratório.
 - [x] Realizar teste controlado de autenticação FTP com Medusa.
+- [x] Registrar o resultado da autenticação FTP.
+- [x] Elaborar recomendações de segurança.
+- [x] Finalizar a documentação e a conclusão.
 - [ ] Consolidar resultados e evidências de SMB.
 - [ ] Consolidar resultados e evidências do DVWA.
-- [ ] Finalizar análise, recomendações e conclusão.
-
-> Atualize os itens acima somente quando tiver evidência de que a etapa foi concluída.
 
 ## Reconhecimento inicial
-O resultado informado durante o laboratório identificou serviços em diversas portas, incluindo FTP (21 e 2121), SSH (22), Telnet (23), HTTP (80 e 8180), SMB (139 e 445), bancos de dados e outros serviços. O reconhecimento de versão, isoladamente, não comprova que cada serviço seja explorável.
 
-## Estrutura
-- `Documentacao/`: metodologia, resultados e recomendações.
+O reconhecimento realizado com Nmap identificou serviços em diversas portas, incluindo FTP (21 e 2121), SSH (22), Telnet (23), HTTP (80 e 8180), SMB (139 e 445), bancos de dados e outros serviços.
+
+A identificação de portas e versões não comprova, isoladamente, que cada serviço seja explorável.
+
+## Auditoria de autenticação FTP
+
+Foi utilizado o Medusa para realizar um teste controlado de autenticação no serviço FTP do Metasploitable 2.
+
+**Resultado confirmado:**
+
+- Host: `192.168.56.101`
+- Serviço: FTP
+- Usuário: `msfadmin`
+- Senha: `msfadmin`
+- Status: `ACCOUNT FOUND [SUCCESS]`
+
+O teste demonstrou que credenciais fracas ou padrões podem representar um risco à segurança dos serviços de autenticação.
+
+A evidência do resultado está registrada em `Evidencias/05-medusa-ftp-sucesso.png`.
+
+## Estrutura do projeto
+
+- `Documentacao/`: metodologia, resultados, recomendações e conclusão.
 - `Evidencias/`: capturas de tela reais do laboratório.
-- `Wordlists/`: listas pequenas utilizadas somente no ambiente autorizado.
+- `Wordlists/`: listas utilizadas exclusivamente no ambiente autorizado.
 
 ## Como reproduzir
-1. Inicie as VMs no VirtualBox.
-2. Confirme que o Metasploitable está acessível pela rede Host-Only.
-3. Execute o reconhecimento e registre a saída.
-4. Realize somente testes controlados no laboratório.
-5. Registre comandos, resultados reais, data e capturas de tela.
+
+1. Inicie as máquinas virtuais no VirtualBox.
+2. Confirme a conectividade pela rede Host-Only.
+3. Execute o reconhecimento e registre os resultados.
+4. Realize testes controlados somente no ambiente autorizado.
+5. Documente comandos, resultados e evidências.
 
 ## Aviso
-Este material é destinado exclusivamente ao aprendizado em ambiente virtual próprio e isolado. Não representa autorização para testar sistemas de terceiros.
+
+Este material possui finalidade exclusivamente educacional. Os testes foram direcionados ao ambiente virtual próprio e isolado. Não representa autorização para avaliar ou testar sistemas de terceiros.
